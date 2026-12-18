@@ -3,9 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Add a clothing item</title>
 </head>
 <body>
-    <h1></h1>
+    <h1>Add a clothing item to your collection</h1>
+    <form>
+        <p>
+            <label for="item-name">Item name</label>
+            <input type="text" id="item-name" name="itemname"/>
+        </p>
+        <p>
+            <label for="category">
+                Item category:
+            </label>
+            <select id="category" name="item-category">
+                <option value="top">Top</option>
+                <option value="bottom">Bottom</option>
+                <option value="shoes">Shoes</option>
+                <option value="outerwear">Outerwear</option>
+            </select>
+        </p>
+        <fieldset>
+            <legend>Warmth</legend>
+            <p>
+                <input type="radio" name="warmth" id="warmth-1" value="1"/>
+                <label for="warmth-1">Light warmth</label>
+            </p>
+            <p>
+                <input type="radio" name="warmth" id="warmth-2" value="2"/>
+                <label for="warmth-2">Medium warmth</label>
+            </p>
+            <p>
+                <input type="radio" name="warmth" id="warmth-3" value="3"/>
+                <label for="warmth-3">Very warm</label>
+            </p>
+        </fieldset>
+        <p>
+            <button type="submit">Add clothing item</button>
+        </p>
+    </form>
+
+    <ul id="wardrobe">
+
+    </ul>
+    <p>
+        <input type="number" name="temperature" id="temperature"/>
+        <label for="temperature">Temperature</label>
+    </p>
+    <p>
+        <button type="submit">Suggest outfit</button>
+    </p>
+    <p id="result">
+
+    </p>
+
 </body>
 </html>
