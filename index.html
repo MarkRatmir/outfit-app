@@ -8,11 +8,11 @@
 <body>
     <h1>Add a clothing item to your collection</h1>
     <form>
-        <p>
+        <div>
             <label for="item-name">Item name</label>
             <input type="text" id="item-name" name="itemname"/>
-        </p>
-        <p>
+        </div>
+        <div>
             <label for="category">
                 Item category:
             </label>
@@ -22,40 +22,40 @@
                 <option value="shoes">Shoes</option>
                 <option value="outerwear">Outerwear</option>
             </select>
-        </p>
+        </div>
         <fieldset>
             <legend>Warmth</legend>
-            <p>
+            <div>
                 <input type="radio" name="warmth" id="warmth-1" value="1"/>
                 <label for="warmth-1">Light warmth</label>
-            </p>
-            <p>
+            </div>
+            <div>
                 <input type="radio" name="warmth" id="warmth-2" value="2"/>
                 <label for="warmth-2">Medium warmth</label>
-            </p>
-            <p>
+            </div>
+            <div>
                 <input type="radio" name="warmth" id="warmth-3" value="3"/>
                 <label for="warmth-3">Very warm</label>
-            </p>
+            </div>
         </fieldset>
-        <p>
+        <div>
             <button type="submit">Add clothing item</button>
-        </p>
+        </div>
     </form>
 
     <ul id="wardrobe">
 
     </ul>
-    <p>
-        <input type="number" name="temperature" id="temperature"/>
+    <div>
+        <input type="number" name="temperature" id="temperature" min="-40" max="40"/>
         <label for="temperature">Temperature</label>
-    </p>
-    <p>
-        <button type="submit">Suggest outfit</button>
-    </p>
-    <p id="result">
+    </div>
+    <div>
+        <button type="button">Suggest outfit</button>
+    </div>
+    <div id="result">
 
-    </p>
+    </div>
 
 </body>
 </html>
