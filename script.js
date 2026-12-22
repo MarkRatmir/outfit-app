@@ -1,4 +1,4 @@
-const wardrobe = [
+let wardrobe = [
     {
         name: "T-shirt",
         category: "top",
@@ -49,11 +49,46 @@ function renderWardrobe(clothesarray) {
 
     for(let item of clothesarray) {
         const li = document.createElement("li");
+        const button = document.createElement("button");
+
+        button.textContent = "Remove";
         li.textContent = `${item.name} — ${item.category} [warmth: ${item.warmth}]`;
+
+        li.appendChild(button);
+        button.addEventListener("click", () => {
+            wardrobe = wardrobe.filter((candidate) => candidate !== item);
+            renderWardrobe(wardrobe);
+        })
+
         fragment.appendChild(li);
     }
 
     list.replaceChildren(fragment);
+}
+
+const form = document.querySelector("#clothing-item-form");
+
+function handleSubmit(event) {
+    event.preventDefault();
+
+    const data = new FormData(form);
+    const itemName = data.get("itemname");
+    const category = data.get("item-category");
+    const warmth = data.get("warmth");
+
+    const newItem = {
+        name: itemName,
+        category: category,
+        warmth: Number(warmth),
+    };
+
+    wardrobe.push(newItem);
+    renderWardrobe(wardrobe);
+    form.reset();
+} 
+
+if (form) {
+    form.addEventListener("submit", handleSubmit)
 }
 
 renderWardrobe(wardrobe);

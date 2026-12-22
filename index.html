@@ -10,16 +10,16 @@
 <body>
     <main>
     <h1>Add a clothing item to your collection</h1>
-    <form>
+    <form id="clothing-item-form">
         <div>
             <label for="item-name">Item name</label>
-            <input type="text" id="item-name" name="itemname"/>
+            <input type="text" id="item-name" name="itemname" required/>
         </div>
         <div>
             <label for="category">
                 Item category:
             </label>
-            <select id="category" name="item-category">
+            <select id="category" name="item-category" required>
                 <option value="top">Top</option>
                 <option value="bottom">Bottom</option>
                 <option value="shoes">Shoes</option>
@@ -29,15 +29,15 @@
         <fieldset>
             <legend>Warmth</legend>
             <div>
-                <input type="radio" name="warmth" id="warmth-1" value="1"/>
+                <input type="radio" name="warmth" id="warmth-1" value="1" required/>
                 <label for="warmth-1">Light warmth</label>
             </div>
             <div>
-                <input type="radio" name="warmth" id="warmth-2" value="2"/>
+                <input type="radio" name="warmth" id="warmth-2" value="2" required/>
                 <label for="warmth-2">Medium warmth</label>
             </div>
             <div>
-                <input type="radio" name="warmth" id="warmth-3" value="3"/>
+                <input type="radio" name="warmth" id="warmth-3" value="3" required/>
                 <label for="warmth-3">Very warm</label>
             </div>
         </fieldset>
