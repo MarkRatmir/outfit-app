@@ -112,44 +112,46 @@ suggestBtn.addEventListener("click", () => {
         return;
   }
 
-  console.log(suggestOutfit(wardrobe, temperature));
+  let suggestedOutfit = suggestOutfit(wardrobe, temperature);
+  showOutfit(suggestedOutfit);
 })
 
 function toLevel(tempC) {
+    if (tempC < 5) return 3;
+    if (tempC <= 15) return 2;
+    return 1;
+}
 
-    let warmthlvl;
-
-    if (tempC < 5) {
-    warmthlvl = 3;
-  } else if (tempC <= 15) {
-    warmthlvl = 2;
-  } else {
-    warmthlvl = 1;
-  }
-
-  return warmthlvl;
+function pickBest(items, level) {
+    if (items.length === 0) return null;                
+    return items.reduce((best, item) => {                 
+        const diff = Math.abs(item.warmth - level);       
+        const bestDiff = Math.abs(best.warmth - level);   
+        if (diff < bestDiff) return item;
+        if (diff === bestDiff && item.warmth > best.warmth) return item;
+        return best;
+    });
 }
 
 function suggestOutfit(wardrobe, tempC) {
-    let warmthLevel = toLevel(tempC);
+    const level = toLevel(tempC);
+    const pick = (category) =>
+        pickBest(wardrobe.filter((item) => item.category === category), level);
+    return {
+        top: pick("top"),
+        bottom: pick("bottom"),
+        shoes: pick("shoes"),
+        outerwear: level === 1 ? null : pick("outerwear"),
+    };
+}
 
-    let tops = wardrobe.filter((item) => item.category === "top");
-    if (tops.length === 0) {
-        return { top: null };
+function showOutfit(outfit) {
+    const list = document.createElement("ul");
+    for (const [category, item] of Object.entries(outfit)) {
+        if (item === null) continue;
+        const li = document.createElement("li");
+        li.textContent = `${category}: ${item.name}`;
+        list.appendChild(li);
     }
-
-    let bestTop = tops.reduce((best, item) => {
-        let currentDiff = Math.abs(item.warmth - warmthLevel);
-        let bestDiff = Math.abs(best.warmth - warmthLevel);
-
-        if (currentDiff < bestDiff) {
-            return item;
-        }
-        if (currentDiff === bestDiff && item.warmth > best.warmth) {
-            return item;
-        }
-        return best;
-    });
-
-    return { top: bestTop };
+    resultDiv.replaceChildren(list);
 }
