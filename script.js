@@ -92,3 +92,64 @@ if (form) {
 }
 
 renderWardrobe(wardrobe);
+
+const tempInput = document.querySelector("#temperature");
+const suggestBtn = document.querySelector("#suggest-outfit");
+const resultDiv = document.querySelector("#result");
+
+suggestBtn.addEventListener("click", () => {
+    const rawValue = tempInput.value.trim();
+
+    if (rawValue === "") {
+        resultDiv.textContent = "Please enter a temperature first.";
+        return;
+    }
+
+    const temperature = Number(rawValue);
+
+    if (Number.isNaN(temperature) || temperature < -40 || temperature > 40) {
+        resultDiv.textContent = 'Temperature must be between -40 and 40.';
+        return;
+  }
+
+  console.log(suggestOutfit(wardrobe, temperature));
+})
+
+function toLevel(tempC) {
+
+    let warmthlvl;
+
+    if (tempC < 5) {
+    warmthlvl = 3;
+  } else if (tempC <= 15) {
+    warmthlvl = 2;
+  } else {
+    warmthlvl = 1;
+  }
+
+  return warmthlvl;
+}
+
+function suggestOutfit(wardrobe, tempC) {
+    let warmthLevel = toLevel(tempC);
+
+    let tops = wardrobe.filter((item) => item.category === "top");
+    if (tops.length === 0) {
+        return { top: null };
+    }
+
+    let bestTop = tops.reduce((best, item) => {
+        let currentDiff = Math.abs(item.warmth - warmthLevel);
+        let bestDiff = Math.abs(best.warmth - warmthLevel);
+
+        if (currentDiff < bestDiff) {
+            return item;
+        }
+        if (currentDiff === bestDiff && item.warmth > best.warmth) {
+            return item;
+        }
+        return best;
+    });
+
+    return { top: bestTop };
+}
